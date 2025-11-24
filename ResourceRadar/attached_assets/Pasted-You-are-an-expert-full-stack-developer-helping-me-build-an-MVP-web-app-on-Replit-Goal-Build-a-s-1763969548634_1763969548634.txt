@@ -1,0 +1,129 @@
+You are an expert full-stack developer helping me build an MVP web app on Replit.
+
+## Goal
+Build a simple **Daily Journal & Habit Tracker** web app that lets a user:
+- Write **one journal entry per day**
+- Track a small list of **daily habits**
+- See simple **weekly progress**
+- Get basic **reminder simulation** (e.g., on-screen prompts / banners; real push notifications can be a TODO)
+
+This is an MVP focused on simplicity and working end-to-end.
+
+---
+
+## Tech Stack (Preferred)
+- Frontend: React (with Vite or Create React App) + simple CSS (or Tailwind if easy)
+- Backend: Node.js with Express
+- Database: SQLite or an in-memory store with clear TODO comments to persist later
+- Auth: For MVP, use a **single local user** (no real login) – just assume one user and store their data.
+
+If a simpler stack is better for Replit, you may choose it, but explain what you’re doing.
+
+---
+
+## Core Features
+
+### 1. Daily Journal
+- A **Journal** page where the user can:
+  - Select a date (default: today)
+  - Write/edit a text entry for that date
+  - Save the entry
+- The user can only have **one entry per date**.
+- A **History / Calendar view**:
+  - Show a list or calendar of past days with entries
+  - Clicking a day loads that day’s entry
+
+### 2. Habit Tracking
+- User can **create habits**, e.g.:
+  - “Drink 2L water”
+  - “Exercise”
+  - “Read 10 pages”
+- Every day, user can **check/uncheck** each habit as done/not done.
+- A **Weekly view**:
+  - Show a simple 7-day table with habits and checkmarks OR
+  - A simple streak count per habit (e.g. “Current streak: 3 days”)
+
+### 3. Reminders (MVP-friendly)
+- No real push notifications required.
+- Implement at least one of:
+  - A simple banner or popup: “Don’t forget to write today’s journal!” if the user hasn’t written an entry for today.
+  - A “Habits not completed today” message shown on the home screen.
+- Add TODO comments where real notifications (email / push) could be added later.
+
+---
+
+## Data Model (Example / Suggested)
+
+You can adjust this as needed, but keep it simple:
+
+- `JournalEntry`:
+  - `id`
+  - `date` (YYYY-MM-DD)
+  - `content` (text)
+
+- `Habit`:
+  - `id`
+  - `name`
+  - `createdAt` (date)
+
+- `HabitCheck` (habit completion per day):
+  - `id`
+  - `habitId`
+  - `date` (YYYY-MM-DD)
+  - `completed` (boolean)
+
+---
+
+## Pages / Components
+
+1. **Home Dashboard**
+   - Quick summary:
+     - “Have you written today’s journal?” (with button)
+     - “Habits completed today: X/Y”
+   - Links to Journal and Habits pages
+
+2. **Journal Page**
+   - Date selector (defaults to today)
+   - Textarea for the journal entry
+   - “Save” button
+   - Link or button to view history (list of dates with entries)
+
+3. **Habits Page**
+   - Section to **add a new habit**
+   - List of habits with today’s checkbox for each habit
+   - Weekly or streak view at the bottom
+
+---
+
+## UX & Style
+- Keep UI clean and minimal.
+- Use clear headings and buttons:
+  - “Write Today’s Entry”
+  - “View Past Entries”
+  - “Add Habit”
+  - “Mark Done”
+- Make it mobile-friendly if possible, but don’t over-optimize.
+
+---
+
+## Non-Functional Requirements
+- Code should be clearly structured:
+  - Separate frontend and backend files
+  - Use components for main UI sections
+- Add comments explaining key logic:
+  - Where data is stored
+  - Where future features (auth, push notifications) can be added
+- Provide clear instructions in the README or comments:
+  - How to run the app on Replit
+  - Which commands to use (e.g. `npm install`, `npm run dev`, etc.)
+
+---
+
+## Output Format
+Please:
+1. Set up the project structure in Replit.
+2. Generate all necessary files (package.json, index.js/server.js, React entry files, components, etc.).
+3. Include seed/example data where useful.
+4. Add a short summary at the top of the main files describing what they do.
+
+Build this now.
